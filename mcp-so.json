@@ -1,0 +1,41 @@
+{
+  "slug": "roconta-mcp",
+  "name": "roConta.ro MCP Server",
+  "tagline": "Romanian accounting, RO e-Factura ANAF SPV, invoicing & deterministic 2026 BigInt tax calculators",
+  "homepage": "https://roconta.ro/api-docs",
+  "remote_endpoint": "https://roconta.ro/mcp",
+  "npm_package": "roconta-mcp",
+  "license": "MIT",
+  "categories": ["Finance & Accounting", "Business Operations", "Tax Compliance"],
+  "tags": ["romania", "accounting", "e-factura", "anaf", "spv", "pfa-d212", "srl-micro", "art-312", "invoicing"],
+  "auth": {
+    "optional": true,
+    "header": "X-RoConta-Api-Key",
+    "env": "ROCONTA_API_KEY",
+    "free_public_tools": [
+      "calculate_pfa_taxes_2026",
+      "calculate_srl_micro_vs_profit_2026",
+      "calculate_auto_margin_vat_312",
+      "detect_caen_specialization"
+    ]
+  },
+  "clients": {
+    "claude_desktop": {
+      "mcpServers": {
+        "roconta": {
+          "command": "npx",
+          "args": ["-y", "roconta-mcp"],
+          "env": { "ROCONTA_API_KEY": "" }
+        }
+      }
+    },
+    "cursor": {
+      "mcpServers": {
+        "roconta": {
+          "url": "https://roconta.ro/mcp",
+          "headers": { "X-RoConta-Api-Key": "" }
+        }
+      }
+    }
+  }
+}

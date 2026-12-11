@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "roconta-romanian-accounting",
+  "version": "1.1.0",
+  "description": "Free Romanian 2026 tax calculators (PFA D212, SRL Micro vs Profit, Auto Margin VAT Art. 312, CAEN) + RO e-Factura ANAF SPV & invoicing MCP.",
+  "author": {
+    "name": "roConta.ro",
+    "url": "https://roconta.ro"
+  },
+  "homepage": "https://roconta.ro/api-docs",
+  "repository": "https://github.com/irstefan-ai/roconta-mcp",
+  "license": "MIT",
+  "keywords": ["romania", "accounting", "efactura", "anaf", "pfa", "srl", "tax-calculator", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "roConta.ro Taxe 2026 & e-Factura",
+    "shortDescription": "Romanian 2026 PFA/SRL tax calculators (free, no key) + RO e-Factura ANAF & invoicing.",
+    "longDescription": "Calculate exact Romanian 2026 PFA D212 taxes, compare SRL Micro 1% vs Profit 16% + dividends, compute Art. 312 auto margin VAT with zero API key, or connect a roConta.ro company key for invoicing, OMFP 1802 trial balance, and ANAF SPV alerts.",
+    "developerName": "roConta.ro",
+    "category": "Finance & Accounting",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://roconta.ro",
+    "defaultPrompt": [
+      "Compare 2026 taxes in Romania between PFA Sistem Real, SRL Micro 1%, and SRL Profit 16% for 300,000 RON annual revenue."
+    ]
+  }
+}

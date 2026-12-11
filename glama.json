@@ -1,0 +1,22 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": ["irstefan-ai"],
+  "name": "roconta-mcp",
+  "displayName": "roConta.ro — Romanian Accounting, e-Factura ANAF & 2026 Tax Calculators",
+  "description": "Official Model Context Protocol (MCP) server for roConta.ro. Provides 4 free deterministic BigInt Romanian 2026 tax calculators (PFA D212, SRL Micro vs. Profit, Auto Margin VAT Art. 312, CAEN detector) and authenticated company tools for RO e-Factura ANAF SPV, invoicing, stocks, and 4-equality trial balance.",
+  "homepage": "https://roconta.ro/api-docs",
+  "repository": "https://github.com/irstefan-ai/RoConta/tree/main/integrations/roconta-mcp",
+  "license": "MIT",
+  "transport": {
+    "remote": {
+      "type": "streamable-http",
+      "url": "https://roconta.ro/mcp"
+    },
+    "stdio": {
+      "command": "npx",
+      "args": ["-y", "roconta-mcp"]
+    }
+  },
+  "categories": ["finance", "accounting", "tax", "developer-tools"],
+  "tags": ["romania", "anaf", "efactura", "spv", "pfa", "srl", "accounting", "invoicing", "vat"]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "roconta": {
+      "type": "http",
+      "url": "https://roconta.ro/mcp"
+    }
+  }
+}

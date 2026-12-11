@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "roconta-marketplace",
+  "description": "Official roConta.ro Romanian accounting, RO e-Factura ANAF SPV & free 2026 PFA/SRL tax calculators plugin for Claude Code.",
+  "owner": {
+    "name": "roConta.ro",
+    "url": "https://roconta.ro"
+  },
+  "plugins": [
+    {
+      "name": "roconta-romanian-accounting",
+      "description": "Free deterministic Romanian 2026 PFA/SRL/Art.312 tax calculators (zero API key) + company invoicing & ANAF SPV alerts.",
+      "author": {
+        "name": "roConta.ro"
+      },
+      "source": {
+        "source": "url",
+        "url": "https://github.com/irstefan-ai/roconta-mcp.git"
+      }
+    }
+  ]
+}

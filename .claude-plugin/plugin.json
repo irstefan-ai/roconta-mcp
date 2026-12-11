@@ -1,0 +1,14 @@
+{
+  "name": "roconta-romanian-accounting",
+  "displayName": "roConta.ro — Contabilitate, e-Factura ANAF & Calculatoare Taxe 2026",
+  "version": "1.1.0",
+  "description": "4 calculatoare fiscale deterministe 2026 gratuite (PFA D212, SRL Micro vs Profit, TVA Marjă Art. 312, CAEN) + facturare, stocuri și alerte RO e-Factura ANAF SPV.",
+  "author": {
+    "name": "roConta.ro",
+    "url": "https://roconta.ro"
+  },
+  "homepage": "https://roconta.ro/api-docs",
+  "repository": "https://github.com/irstefan-ai/roconta-mcp",
+  "license": "MIT",
+  "keywords": ["romania", "accounting", "contabilitate", "efactura", "anaf", "pfa", "srl", "mcp"]
+}

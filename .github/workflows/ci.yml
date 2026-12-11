@@ -1,0 +1,27 @@
+name: CI & Publish roconta-mcp
+
+on:
+  push:
+    branches: [main]
+    paths: ['integrations/roconta-mcp/**']
+  pull_request:
+    paths: ['integrations/roconta-mcp/**']
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: integrations/roconta-mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate JSON manifests & CLI syntax
+        run: |
+          node --check bin/roconta-mcp.mjs
+          node -e "for (const f of ['package.json','server.json','glama.json','mcp-so.json']) JSON.parse(require('fs').readFileSync(f,'utf8')); console.log('Manifests OK');"
+      - name: Dry-run npm pack
+        run: npm pack --dry-run

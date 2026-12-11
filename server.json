@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "ro.roconta/mcp",
+  "title": "roConta.ro — Romanian Accounting, e-Factura ANAF & 2026 Tax Calculators",
+  "description": "Official MCP server for roConta.ro. Includes 4 free public deterministic BigInt Romanian 2026 tax calculators (PFA D212 with 72-wage CASS cap, SRL Micro 1% vs. Profit 16%, Auto Margin VAT Art. 312, CAEN detection) plus 9 authenticated company tools (invoices, clients, stocks, ANAF SPV 5-day alerts, 4-equality trial balance).",
+  "websiteUrl": "https://roconta.ro/api-docs",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://roconta.ro/mcp",
+      "headers": [
+        {
+          "name": "X-RoConta-Api-Key",
+          "description": "Optional company API key (rc_live_...) from roConta.ro -> Contabilitate -> Integrari & API. Omit to use the 4 free public Romanian 2026 tax calculators.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "roconta-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ROCONTA_API_KEY",
+          "description": "Optional roConta.ro company API key (rc_live_...). Not needed for public tax calculators.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

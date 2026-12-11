@@ -1,0 +1,16 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      apiKey:
+        type: string
+        title: roConta.ro API Key (optional)
+        description: Optional company API key (rc_live_...) for invoices, clients, stocks, ANAF SPV alerts and trial balance. Leave empty to use the 4 free public Romanian 2026 tax calculators.
+    required: []
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'roconta-mcp'],
+      env: config.apiKey ? { ROCONTA_API_KEY: config.apiKey } : {}
+    })

@@ -1,0 +1,23 @@
+{
+  "name": "roconta-marketplace",
+  "owner": {
+    "name": "roConta.ro"
+  },
+  "metadata": {
+    "description": "Romanian 2026 PFA/SRL tax calculators, RO e-Factura ANAF SPV & accounting plugin for OpenAI Codex."
+  },
+  "plugins": [
+    {
+      "name": "roconta-romanian-accounting",
+      "source": {
+        "source": "local",
+        "path": "."
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Finance & Accounting"
+    }
+  ]
+}

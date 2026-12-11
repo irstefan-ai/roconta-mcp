@@ -1,0 +1,15 @@
+{
+  "name": "roconta-romanian-accounting",
+  "version": "1.1.0",
+  "description": "Free Romanian 2026 tax calculators (PFA D212, SRL Micro vs Profit, Auto Margin VAT Art. 312, CAEN) + RO e-Factura ANAF SPV & invoicing MCP (roConta.ro).",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "roconta": {
+      "command": "node",
+      "args": ["${extensionPath}/bin/roconta-mcp.mjs"],
+      "env": {
+        "ROCONTA_API_KEY": "${env:ROCONTA_API_KEY}"
+      }
+    }
+  }
+}
