@@ -1,6 +1,7 @@
 {
   "name": "roconta-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "mcpName": "io.github.irstefan-ai/roconta",
   "description": "Official Model Context Protocol (MCP) server for roConta.ro — Romanian accounting, RO e-Factura ANAF SPV, invoicing, stocks & deterministic 2026 BigInt tax calculators (PFA D212, SRL Micro vs. Profit, Auto Margin Art. 312).",
   "type": "module",
   "license": "MIT",
