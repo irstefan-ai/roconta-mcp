@@ -1,7 +1,7 @@
 {
   "name": "roconta-romanian-accounting",
-  "version": "1.1.0",
-  "description": "Free deterministic Romanian 2026 PFA/SRL/Art. 312 tax calculators (zero API key) + RO e-Factura ANAF SPV, invoicing & OMFP 1802 trial balance MCP.",
+  "version": "1.1.1",
+  "description": "Informational Romanian 2026 PFA/SRL/Art. 312 tax calculators (not professional tax advice) + RO e-Factura ANAF SPV & invoicing MCP.",
   "author": {
     "name": "roConta.ro",
     "url": "https://roconta.ro"
