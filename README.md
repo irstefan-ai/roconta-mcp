@@ -81,7 +81,7 @@ For clients that require a local `stdio` MCP server (e.g. Claude Desktop):
 | Tool | Mode | Description |
 | --- | --- | --- |
 | `calculate_pfa_taxes_2026` | Read-only | Exact Romanian PFA / II / IF / PFI D212 2026 calculation: CAS 25% (12/24 min wages), CASS 10% (6–72 min wages cap, with CIM employee/pensioner floor exemption), 10% income tax & net in pocket |
-| `compare_srl_micro_vs_profit_2026` | Read-only | Deterministic 2026 comparison: SRL Micro 1% (with mandatory 1 CIM) vs. SRL Profit 16% + Dividends (10% + CASS tiers) vs. PFA Sistem Real |
+| `compare_srl_micro_vs_profit_2026` | Read-only | Deterministic 2026 comparison: SRL Micro 1% (with mandatory 1 CIM) vs. SRL Profit 16% + Dividends (16% standard in 2026 per Law 141/2025 + CASS tiers) vs. PFA Sistem Real |
 | `calculate_auto_margin_vat_art312` | Read-only | Exact Romanian Art. 312 second-hand car margin VAT (21% in 2026, no negative VAT on loss) vs. normal VAT |
 | `detect_ro_caen_specializations` | Read-only | Auto-detect accounting specialization & suggested invoice series from Romanian CAEN Rev. 2 / Rev. 3 code |
 
@@ -90,10 +90,10 @@ For clients that require a local `stdio` MCP server (e.g. Claude Desktop):
 | --- | --- | --- |
 | `get_company_profile` | Read-only | Company CUI, legal name, VAT/SRL/PFA regime & active invoice series |
 | `list_invoices` | Read-only | Filter issued invoices by period, series, payment status, ANAF SPV status or search |
-| `get_invoice` | Read-only | Full invoice detail including line items, payments and 5-day ANAF SPV deadline |
+| `get_invoice` | Read-only | Full invoice detail including line items, payments and 5-working-day ANAF SPV deadline |
 | `list_clients` | Read-only | Search and list company partners/clients |
 | `list_stocks` | Read-only | Current warehouses and product SKU/EAN stock levels |
-| `get_receivables_and_spv_alerts` | Read-only | Unpaid/overdue 4111 receivables + urgent ANAF RO e-Factura 5-day deadline alerts |
+| `get_receivables_and_spv_alerts` | Read-only | Unpaid/overdue 4111 receivables + urgent ANAF RO e-Factura 5-working-day deadline alerts |
 | `get_trial_balance_summary` | Read-only | OMFP 1802 Trial Balance summary with exact 4-equality verification |
 | `issue_invoice` | Write (idempotent) | Issue & auto-book a new invoice (`request_id` idempotent; does NOT auto-submit to ANAF SPV) |
 | `upsert_client` | Write (idempotent) | Create or update a client in the company directory |

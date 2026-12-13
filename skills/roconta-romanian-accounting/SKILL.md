@@ -10,7 +10,7 @@ metadata:
 
 # Romanian 2026 Fiscal Calculators, RO e-Factura ANAF SPV & Accounting (`roconta-mcp`)
 
-Use this skill whenever the user asks about **Romanian taxes in 2026** (PFA, II, IF, PFI, Declarația Unică D212, CAS 25%, CASS 10% 6–72 minimum wages cap, SRL Microîntreprindere 1% vs. Impozit pe profit 16% + dividende, TVA la marjă Art. 312 pentru dealeri auto, coduri CAEN), or wants to issue invoices, check **ANAF SPV RO e-Factura 5-day deadlines**, or inspect an **OMFP 1802 trial balance** via **roConta.ro**.
+Use this skill whenever the user asks about **Romanian taxes in 2026** (PFA, II, IF, PFI, Declarația Unică D212, CAS 25%, CASS 10% 6–72 minimum wages cap, SRL Microîntreprindere 1% vs. Impozit pe profit 16% + dividende 16%, TVA la marjă Art. 312 pentru dealeri auto, coduri CAEN), or wants to issue invoices, check **ANAF SPV RO e-Factura 5-working-day deadlines**, or inspect an **OMFP 1802 trial balance** via **roConta.ro**.
 
 ## 1. Primary Workflow — Zero-Key Public Deterministic 2026 Fiscal Calculators
 
@@ -22,7 +22,7 @@ Never estimate Romanian taxes with floating-point approximations or outdated thr
    - 10% income tax and exact net take-home income in RON.
 2. **`compare_srl_micro_vs_profit_2026`** — Side-by-side 2026 comparison between:
    - SRL Micro 1% (including mandatory 1 full-time CIM employee cost),
-   - SRL Profit 16% + dividend tax + dividend CASS tiers (6 / 12 / 24 minimum wages),
+   - SRL Profit 16% + 16% dividend tax (standard for dividends distributed in 2026 per Law 141/2025) + dividend CASS tiers (6 / 12 / 24 minimum wages),
    - PFA Sistem Real.
 3. **`calculate_auto_margin_vat_art312`** — Exact Romanian Fiscal Code Art. 312 second-hand vehicle margin VAT calculation (ensuring zero negative VAT when sold at a loss) vs. standard deductible VAT.
 4. **`detect_ro_caen_specializations`** — Maps Romanian CAEN Rev. 2 / Rev. 3 codes to accounting specialization rules and suggested invoice series.
@@ -51,5 +51,5 @@ curl -sS -X POST https://roconta.ro/mcp \
 ## 2. Authenticated Company Workflow (`ROCONTA_API_KEY` = `rc_live_...`)
 
 When the user connects their company API key (`X-RoConta-Api-Key: rc_live_...`), use the authenticated company tools safely:
-- **Read-only diagnostics first:** `get_company_profile`, `get_receivables_and_spv_alerts` (highlights unpaid `4111` receivables and invoices approaching the strict 5-calendar-day ANAF RO e-Factura SPV deadline), `list_invoices`, `get_invoice`, `list_clients`, `list_stocks`, and `get_trial_balance_summary` (verifies all 4 OMFP 1802 trial balance equalities).
+- **Read-only diagnostics first:** `get_company_profile`, `get_receivables_and_spv_alerts` (highlights unpaid `4111` receivables and invoices approaching the statutory 5-working-day ANAF RO e-Factura SPV deadline under OUG 89/2025), `list_invoices`, `get_invoice`, `list_clients`, `list_stocks`, and `get_trial_balance_summary` (verifies all 4 OMFP 1802 trial balance equalities).
 - **Idempotent writes:** Always pass a deterministic `request_id` to `issue_invoice` and `upsert_client` so retries never create duplicate invoices. Note that `issue_invoice` books the invoice cleanly without auto-transmitting to ANAF SPV before human review.
